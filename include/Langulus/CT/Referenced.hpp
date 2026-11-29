@@ -33,7 +33,7 @@ namespace Langulus
       using CTTI_Referenced = Yup;
 
       constexpr ~Referenced() {
-         LglsAssumeDev(mReferences <= 1,
+         LglsAssumeDevAndBreak(mReferences <= 1,
             "Leftover references (", mReferences,") on instance destruction. "
             "When inheriting from Referenced, you're supposed to "
             "implement either an appropriate destructor (or surrounding logic) "

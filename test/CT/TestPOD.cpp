@@ -26,7 +26,7 @@ TEST_CASE_TEMPLATE("Testing CT::POD types", TestType
    , SheddableType<PureAbstract* const&>
    , EmptyType
    , ActualAggregateType
-   , Pi, Pi const, Pi&, int, int const, int&, void*, void
+   , Pi, Pi const, Pi&, int, int const, int&, void*
    , Types<>, Types<int>
    , ArrayType, ArrayType2, ArrayTypeRef, ArrayTypeRef2
    , PointerType, PointerType2, PureAbstract*, NonDestructible*, NonAggregateTypeDerived*
@@ -44,6 +44,7 @@ TEST_CASE_TEMPLATE("Testing CT::NotPOD types", TestType
    //, SheddableType<IncompleteType>      // shouldn't compile
    //, SheddableType<PureAbstract>        // shouldn't compile
    //, SheddableType<PureAbstract const>  // shouldn't compile
+   , void
    , SheddableType<PureAbstract const&>
    , SheddableType<Complex[5]>
    , SheddableType<Complex[5][5]>
