@@ -6,10 +6,9 @@
 /// SPDX-License-Identifier: MIT                                              
 ///                                                                           
 #pragma once
-#include <Langulus/Core.hpp>
+#include <Langulus/CT/Complete.hpp>
 #include <array>
 #include <string_view>
-//#include <bit>
 
 #if LANGULUS(SAFE)
    #include <stdexcept>
