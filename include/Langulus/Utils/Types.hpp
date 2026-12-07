@@ -310,10 +310,16 @@ namespace Langulus
 
    template<class T1, class...TN> LANGULUS(ALWAYS_INLINED)
    constexpr auto Reverse(Types<T1, TN...>) {
+   #if LANGULUS_COMPILER_CLANG()
+      return []<size_t...I>(::std::index_sequence<I...>) {
+         return Types<__type_pack_element<sizeof...(TN) - I, T1, TN...>...> {};
+      } (::std::make_index_sequence<sizeof...(TN) + 1>{});
+   #else
       if constexpr (sizeof...(TN) > 0)
          return Reverse(Types<TN...>{}) + Types<T1>{};
       else
          return Types<T1>{};
+   #endif
    }
 
    namespace Typelists

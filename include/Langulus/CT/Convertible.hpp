@@ -69,22 +69,24 @@ namespace Langulus::CT
                static_assert(NotReference<TO>,  "Strip references first");
                static_assert(NotSheddable<TO>,  "Strip sheddables first");
                #if LANGULUS(DEBUG)
-                  constexpr auto debug_redef = []<int...P_DEBUG>(::std::integer_sequence<int, P_DEBUG...>) {
-                     auto find_offender = []<class M_DEBUG>(M_DEBUG) {
-                        if constexpr (M_DEBUG::To::template Contains<TO>)
-                           return ": " + CppNameOf<M_DEBUG>() + " at " + M_DEBUG::Where;
-                        else
-                           return Langulus::Literal {""};
+                  if constexpr (Types<PREV...>::template Contains<TO>) {
+                     constexpr auto debug_redef = []<int...P_DEBUG>(::std::integer_sequence<int, P_DEBUG...>) {
+                        auto find_offender = []<class M_DEBUG>(M_DEBUG) {
+                           if constexpr (M_DEBUG::To::template Contains<TO>)
+                              return ": " + CppNameOf<M_DEBUG>() + " at " + M_DEBUG::Where;
+                           else
+                              return Langulus::Literal {""};
+                        };
+                        return ((find_offender(CTTI::Morphism<T, PROGRESS - P_DEBUG - 1>{})) + ... + Langulus::Literal {""});
                      };
-                     return ((find_offender(CTTI::Morphism<T, PROGRESS - P_DEBUG - 1>{})) + ... + Langulus::Literal {""});
-                  };
 
-                  static_assert(not Types<PREV...>::template Contains<TO>,
-                     "Morphism redefinition: conversion to " + NameOf<TO>() + 
-                     " in morphism declaration " + CppNameOf<M>() + " at " + M::Where + 
-                     " was already mentioned in one of the previous declarations"
-                     + debug_redef(::std::make_integer_sequence<int, PROGRESS>{})
-                  );
+                     static_assert(not Types<PREV...>::template Contains<TO>,
+                        "Morphism redefinition: conversion to " + NameOf<TO>() +
+                        " in morphism declaration " + CppNameOf<M>() + " at " + M::Where +
+                        " was already mentioned in one of the previous declarations"
+                        + debug_redef(::std::make_integer_sequence<int, PROGRESS>{})
+                     );
+                  }
                #else
                   static_assert(not Types<PREV...>::template Contains<TO>,
                      "Morphism redefinition"

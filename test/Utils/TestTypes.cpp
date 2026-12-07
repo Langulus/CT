@@ -269,6 +269,16 @@ SCENARIO("Testing Types::Reverse") {
       using T = Types<int const, float&, bool, Types<void> const>;
       static_assert(::std::same_as<decltype(Reverse(T{})), Types<Types<void> const, bool, float&, const int>>);
    }
+   {
+      struct Incomplete;
+      using Function = void(int);
+      using T = Types<Incomplete, Function, Function*, void, int const&, int&&,
+         short, unsigned, bool, char, float, double, long, long long, int*>;
+      using R = Types<int*, long long, long, double, float, char, bool, unsigned,
+         short, int&&, int const&, void, Function*, Function, Incomplete>;
+      static_assert(::std::same_as<decltype(Reverse(T{})), R>);
+      static_assert(::std::same_as<decltype(Reverse(R{})), T>);
+   }
 }
 
 SCENARIO("Testing Types::ForEach") {

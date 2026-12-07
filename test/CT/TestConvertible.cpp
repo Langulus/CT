@@ -10,6 +10,17 @@
 
 //TODO test extents
 
+namespace
+{
+   struct MultipleMorphismSource {};
+   struct FirstMorphismTarget {};
+   struct SecondMorphismTarget {};
+   struct ThirdMorphismTarget {};
+}
+
+LANGULUS_MORPHISM(MultipleMorphismSource, FirstMorphismTarget, SecondMorphismTarget);
+LANGULUS_MORPHISM(MultipleMorphismSource, ThirdMorphismTarget);
+
 
 ///                                                                           
 /// CT::ConvertibleImplicit                                                   
@@ -399,6 +410,11 @@ TEST_CASE_TEMPLATE("Testing not CT::Convertible to int", TestType
 
 ///                                                                           
 /// Langulus::GatherMorphismsFrom                                             
+TEST_CASE("Gather multiple distinct morphisms in declaration order") {
+   static_assert(Exact<GatherMorphismsFrom<MultipleMorphismSource>,
+      Types<FirstMorphismTarget, SecondMorphismTarget, ThirdMorphismTarget>>);
+}
+
 TEST_CASE_TEMPLATE("Testing Langulus::GatherMorphismsFrom to int", TestType
    //, IncompleteType                // shouldn't compile
    //, IncompleteType const          // shouldn't compile
