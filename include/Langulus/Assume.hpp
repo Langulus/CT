@@ -15,7 +15,7 @@
 #endif
 
 /// Include <Langulus/Logger.hpp> prior to this file to enable logging        
-#if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+#if defined(LANGULUS_LIBRARY_LOGGER)
    #if LANGULUS(STACKTRACE)
       #include <stacktrace>
 
@@ -31,7 +31,7 @@
 
 namespace Langulus
 {
-   #if LANGULUS(STACKTRACE) and LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+   #if LANGULUS(STACKTRACE) and defined(LANGULUS_LIBRARY_LOGGER)
       /// MARK: Stacktracing                                                  
       /// Dump the stack                                                      
       ///   @param depth - the number of stack entries to log                 
@@ -81,7 +81,7 @@ namespace Langulus
          [[maybe_unused]] const char* location,
          size_t = 0, size_t = 0
       ) {
-         #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+         #if defined(LANGULUS_LIBRARY_LOGGER)
             if (location)
                Logger::Line("At: ", location);
          #endif
@@ -100,11 +100,11 @@ namespace Langulus
       [[maybe_unused]] const char* m1 = "<unknown error>",
       [[maybe_unused]] MORE&&...mn
    ) {
-      #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+      #if defined(LANGULUS_LIBRARY_LOGGER)
          // Log error message                                           
          auto s = Logger::ErrorScoped("Assertion failure: ");
          Logger::Append(m1);
-         (Logger::Append(LglsFwd(mn)), ...);
+        (Logger::Append(LglsFwd(mn)), ...);
          Stacktrace(location);
       #endif
 
@@ -139,11 +139,11 @@ namespace Langulus
    ) {
       if not consteval {
          if (not static_cast<bool>(condition)) {
-            #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+            #if defined(LANGULUS_LIBRARY_LOGGER)
                // Log error message                                     
                auto s = Logger::ErrorScoped("Assertion failure: ");
                Logger::Append(m1);
-               (Logger::Append(LglsFwd(mn)), ...);
+              (Logger::Append(LglsFwd(mn)), ...);
                Stacktrace(location);
             #endif
 
@@ -163,7 +163,7 @@ namespace Langulus
    #define LglsAssert(...) ::Langulus::AssertInner(HERE(), __VA_ARGS__)
    #define LglsAssertAndBreak(...) ::Langulus::AssertInner<true>(HERE(), __VA_ARGS__)
 
-   #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+   #if defined(LANGULUS_LIBRARY_LOGGER)
    /// Assertion that works at runtime.                                       
    /// Doesn't throw or ruin compilation.                                     
    ///   @param condition the condition that must hold true                   
@@ -182,7 +182,7 @@ namespace Langulus
             // Log error message                                     
             auto s = Logger::WarningScoped("Assertion failure: ");
             Logger::Append(m1);
-            (Logger::Append(LglsFwd(mn)), ...);
+           (Logger::Append(LglsFwd(mn)), ...);
             Stacktrace(location, 1);
          }
       }
@@ -212,11 +212,11 @@ namespace Langulus
    ) {
       if not consteval {
          if (not static_cast<bool>(condition)) {
-            #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+            #if defined(LANGULUS_LIBRARY_LOGGER)
                // Log error message                                     
                auto s = Logger::ErrorScoped("User assumption failure: ");
                Logger::Append(m1);
-               (Logger::Append(LglsFwd(mn)), ...);
+              (Logger::Append(LglsFwd(mn)), ...);
                Stacktrace(location);
             #endif
 
@@ -243,7 +243,7 @@ namespace Langulus
       ::Langulus::AssumeUserInner(HERE(), __VA_ARGS__); \
       LglsCompilerSpecificAssume(__VA_ARGS__)
 
-   #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+   #if defined(LANGULUS_LIBRARY_LOGGER)
    /// User assumption at runtime.                                            
    /// Tested only if LANGULUS(SAFE) >= 1.                                    
    /// Doesn't throw or ruin compilation.                                     
@@ -263,7 +263,7 @@ namespace Langulus
             // Log error message                                     
             auto s = Logger::WarningScoped("User assumption failure: ");
             Logger::Append(m1);
-            (Logger::Append(LglsFwd(mn)), ...);
+           (Logger::Append(LglsFwd(mn)), ...);
             Stacktrace(location, 1);
          }
       }
@@ -298,11 +298,11 @@ namespace Langulus
    ) {
       if not consteval {
          if (not static_cast<bool>(condition)) {
-            #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+            #if defined(LANGULUS_LIBRARY_LOGGER)
                // Log error message                                     
                auto s = Logger::ErrorScoped("Dev assumption failure: ");
                Logger::Append(m1);
-               (Logger::Append(LglsFwd(mn)), ...);
+              (Logger::Append(LglsFwd(mn)), ...);
                Stacktrace(location);
             #endif
 
@@ -329,7 +329,7 @@ namespace Langulus
       ::Langulus::AssumeDevInner(HERE(), __VA_ARGS__); \
       LglsCompilerSpecificAssume(__VA_ARGS__)
 
-   #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+   #if defined(LANGULUS_LIBRARY_LOGGER)
    /// Developer assumption at runtime.  Tested only if LANGULUS(SAFE) >= 2.  
    /// Doesn't throw or ruin compilation.                                     
    ///   @param condition the condition that must hold true                   
@@ -348,7 +348,7 @@ namespace Langulus
             // Log error message                                     
             auto s = Logger::WarningScoped("Dev assumption failure: ");
             Logger::Append(m1);
-            (Logger::Append(LglsFwd(mn)), ...);
+           (Logger::Append(LglsFwd(mn)), ...);
             Stacktrace(location, 1);
          }
       }
@@ -383,11 +383,11 @@ namespace Langulus
       if constexpr (LANGULUS(SAFE) >= LEVEL) {
          if not consteval {
             if (not static_cast<bool>(condition)) {
-               #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+               #if defined(LANGULUS_LIBRARY_LOGGER)
                   // Log error message                                  
                   auto s = Logger::ErrorScoped("Assumption level ", LEVEL, " failure: ");
                   Logger::Append(m1);
-                  (Logger::Append(LglsFwd(mn)), ...);
+                 (Logger::Append(LglsFwd(mn)), ...);
                   Stacktrace(location);
                #endif
 
@@ -415,7 +415,7 @@ namespace Langulus
       ::Langulus::AssumeInner<LEVEL>(HERE(), __VA_ARGS__) \
       LglsCompilerSpecificAssume(__VA_ARGS__)
    
-   #if LANGULUS_FEATURE_LOGGING() and defined(LANGULUS_LIBRARY_LOGGER)
+   #if defined(LANGULUS_LIBRARY_LOGGER)
    /// Custom assumption at runtime. Tested only if LANGULUS(SAFE) >= LEVEL.  
    /// Doesn't throw or ruin compilation.                                     
    ///   @param condition the condition that must hold true                   
@@ -435,7 +435,7 @@ namespace Langulus
                // Log error message                                     
                auto s = Logger::WarningScoped("Assumption level ", LEVEL, " failure: ");
                Logger::Append(m1);
-               (Logger::Append(LglsFwd(mn)), ...);
+              (Logger::Append(LglsFwd(mn)), ...);
                Stacktrace(location, 1);
             }
          }
@@ -464,7 +464,7 @@ namespace Langulus
 /// Convenience macro for specifying temporary lazyness                       
 #define TODO() ::Langulus::AssertInner<true>(HERE(), false, "Unfinished code")
 
-#if LANGULUS_FEATURE(LOGGING) and defined(LANGULUS_LIBRARY_LOGGER)
+#if defined(LANGULUS_LIBRARY_LOGGER)
 namespace fmt
 {
    /// MARK: {fmt}                                                            

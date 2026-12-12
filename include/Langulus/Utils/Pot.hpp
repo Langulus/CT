@@ -155,7 +155,7 @@ namespace Langulus
    }
 }
 
-#if LANGULUS_FEATURE(LOGGING) and defined(LANGULUS_LIBRARY_LOGGER)
+#if defined(LANGULUS_LIBRARY_LOGGER)
 namespace fmt
 {
    ///                                                                        
