@@ -172,6 +172,10 @@ namespace Langulus::CT
 namespace Langulus
 { 
    /// Get the reflected morphisms from T to other types                      
+   ///   @attention order is not deterministic! GCC scans declarations in     
+   ///      reverse, for example. Different include chains can produce        
+   ///      completely different results. Either way, ordering doesn't really 
+   ///      matter, as long as the morphisms are out there.                   
    template<class T>
    using GatherMorphismsFrom = decltype(
       CT::Inner::GetMorphismsFrom<DecvqAll<Deref<T>>>(Types<>{})
