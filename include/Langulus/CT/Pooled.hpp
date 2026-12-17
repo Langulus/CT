@@ -10,10 +10,6 @@
 #include "../Utils/Roof.hpp"
 #include "Fundamental.hpp"
 
-#if not LANGULUS_FEATURE(MANAGED_MEMORY)
-   #error "This file shouldn't be included if MANAGED_MEMORY is disabled"
-#endif
-
 
 namespace Langulus
 {
