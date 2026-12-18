@@ -7,7 +7,6 @@
 ///                                                                           
 #pragma once
 #include "Akin.hpp"
-//#include "Convertible.hpp"
 #include <stdexcept>
 
 
@@ -27,9 +26,6 @@ namespace Langulus
    constexpr auto ToPartialOrdering(T c) noexcept -> ::std::partial_ordering {
       if constexpr (::std::same_as<T, Compared>) {
          switch (c) {
-         case Compared::Unordered:
-         case Compared::Unknown:
-            return ::std::partial_ordering::unordered;
          case Compared::Less:
             return ::std::partial_ordering::less;
          case Compared::Equal:
@@ -37,6 +33,8 @@ namespace Langulus
             return ::std::partial_ordering::equivalent;
          case Compared::Greater:
             return ::std::partial_ordering::greater;
+         default:
+            return ::std::partial_ordering::unordered;
          }
       }
       else return static_cast<::std::partial_ordering>(c);
@@ -46,9 +44,6 @@ namespace Langulus
    constexpr auto ToStrongOrdering(T c) -> ::std::strong_ordering {
       if constexpr (::std::same_as<T, Compared>) {
          switch (c) {
-         case Compared::Unordered:
-         case Compared::Unknown:
-            throw ::std::runtime_error {"Partial ordering not mappable to strong ordering"};
          case Compared::Less:
             return ::std::strong_ordering::less;
          case Compared::Equal:
@@ -56,6 +51,8 @@ namespace Langulus
             return ::std::strong_ordering::equal;
          case Compared::Greater:
             return ::std::strong_ordering::greater;
+         default:
+            throw ::std::runtime_error {"Partial ordering not mappable to strong ordering"};
          }
       }
       else return static_cast<::std::strong_ordering>(c);
@@ -65,9 +62,6 @@ namespace Langulus
    constexpr auto ToWeakOrdering(T c) -> ::std::weak_ordering {
       if constexpr (::std::same_as<T, Compared>) {
          switch (c) {
-         case Compared::Unordered:
-         case Compared::Unknown:
-            throw ::std::runtime_error {"Partial ordering not mappable to weak ordering"};
          case Compared::Less:
             return ::std::weak_ordering::less;
          case Compared::Equal:
@@ -75,6 +69,8 @@ namespace Langulus
             return ::std::weak_ordering::equivalent;
          case Compared::Greater:
             return ::std::weak_ordering::greater;
+         default:
+            throw ::std::runtime_error {"Partial ordering not mappable to weak ordering"};
          }
       }
       else return static_cast<::std::weak_ordering>(c);
